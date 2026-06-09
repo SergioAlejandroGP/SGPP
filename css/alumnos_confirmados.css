@@ -1,0 +1,102 @@
+.barra-busqueda {
+    max-width: 500px;
+    margin: 0 auto 30px;
+    display: flex;
+    gap: 10px;
+}
+.barra-busqueda input {
+    flex: 1;
+    background: rgba(0, 0, 0, 0.773);
+    border: 1px solid rgba(200, 155, 66, 0.4);
+    padding: 10px 15px;
+    border-radius: 8px;
+    color: #fff;
+    outline: none;
+}
+.btn-buscar {
+    background: #c89b42;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    color: #1f050c;
+    font-weight: bold;
+}
+.btn-quitar {
+    margin-top: 15px;
+    background: transparent;
+    color: #ff4d4d;
+    border: 1px solid #ff4d4d;
+    padding: 8px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-size: 0.85rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    transition: 0.3s;
+}
+.btn-quitar:hover { background: #ff4d4d; color: #fff; }
+    
+
+.toast {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(1);
+    z-index: 9999;
+    background: rgba(18, 36, 51, 0.97);
+    border: 1px solid #c89b42;
+    color: #fff;
+    padding: 18px 30px;
+    border-radius: 14px;
+    font-size: 1rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.5), 0 0 0 9999px rgba(0,0,0,0.35);
+    animation: toastEntrar 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    max-width: 90vw;
+}
+
+.toast-icono {
+    background: #51cf66;
+    color: #fff;
+    border-radius: 50%;
+    width: 26px;
+    height: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    flex-shrink: 0;
+}
+
+.toast-cerrar {
+    background: transparent;
+    border: none;
+    color: #aaa;
+    font-size: 1rem;
+    cursor: pointer;
+    margin-left: 10px;
+    padding: 0;
+    line-height: 1;
+    transition: color 0.2s;
+}
+.toast-cerrar:hover { color: #fff; }
+
+.toast-salir {
+    animation: toastSalir 0.35s ease forwards;
+}
+
+@keyframes toastEntrar {
+    from { opacity: 0; transform: translate(-50%, -50%) scale(0.85); }
+    to   { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+
+@keyframes toastSalir {
+    from { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+    to   { opacity: 0; transform: translate(-50%, -50%) scale(0.85); }
+}

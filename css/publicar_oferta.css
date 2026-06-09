@@ -1,0 +1,222 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {   
+    background-image: url('../assets/fondo.jpeg'); 
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-size: cover;
+    background-attachment: fixed;
+    color: #fff;
+    min-height: 100vh;
+}
+
+/* Navbar reutilizada */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 5%;
+     background-color: rgba(18, 36, 51, 0.85);   
+    backdrop-filter: blur(15px);
+    border-bottom: 2px solid rgba(200, 155, 66, 0.4);
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+}
+.nav-derecha h2 { font-family: 'Cabin Sketch'; color: #c89b42; font-size: 2rem; }
+.btn-volver {
+    color: #c89b42; text-decoration: none; display: flex; align-items: center; gap: 8px; font-weight: 600;
+}
+.btn-volver:hover { color: #fff; }
+
+/* Contenedor Principal */
+main {
+    padding: 100px 5% 50px;
+    display: flex;
+    justify-content: center;
+}
+
+.panel-publicacion {
+    width: 100%;
+    max-width: 800px; /* Más ancho para que quepan dos columnas */
+     background-color: rgba(18, 36, 51, 0.85);   
+    border: 2px solid rgba(200, 155, 66, 0.4);
+    border-radius: 20px;
+    backdrop-filter: blur(15px);
+    padding: 40px;
+}
+
+.panel-publicacion h1 {
+    color: #c89b42;
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 10px;
+}
+
+.subtitulo {
+    text-align: center;
+    color: #ccc;
+    margin-bottom: 30px;
+}
+
+/* Cuadrícula del Formulario */
+.grid-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Dos columnas iguales */
+    gap: 20px;
+}
+
+.inputbox {
+    position: relative;
+    width: 100%;
+    border-bottom: 2px solid #fff;
+    margin-top: 15px;
+}
+
+.inputbox label {
+    position: absolute;
+    top: 15px;
+    left: 5px;
+    color: #ccc;
+    font-size: .85rem;
+    pointer-events: none;
+    transition: all 0.3s ease;
+}
+
+.inputbox input, .inputbox textarea {
+    width: 100%;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #fff;
+    font-size: 1rem;
+    padding: 15px 5px 5px;
+}
+
+.inputbox textarea {
+    resize: none; /* Evita que deformen la caja */
+    padding-top: 20px;
+}
+
+/* Efecto al escribir */
+.inputbox input:focus ~ label, .inputbox input:valid ~ label,
+.inputbox textarea:focus ~ label, .inputbox textarea:not(:placeholder-shown) ~ label {
+    top: -10px;
+    font-size: 0.8rem;
+    color: #c89b42;
+}
+
+/* Selectores y Archivos */
+.caja-select, .caja-archivo {
+    margin-top: 15px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+}
+.caja-select label, .caja-archivo label {
+    font-size: 0.85rem; color: #c89b42; margin-bottom: 5px;
+}
+.caja-select select, .caja-archivo input {
+    background-color: rgba(18, 36, 51, 0.85);    color: #fff; padding: 10px; border: 1px solid rgba(200, 155, 66, 0.4); border-radius: 5px; outline: none;
+}
+.caja-select select option { background: #1f050c; }
+
+/* Elementos de ancho completo */
+.textarea-box {
+    grid-column: 1 / -1; /* Ocupa las dos columnas */
+}
+
+.btn-publicar {
+    grid-column: 1 / -1;
+    background-color: #c89b42;
+    color: #3b0d18;
+    padding: 15px;
+    border: none;
+    border-radius: 30px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.btn-publicar:hover {
+    background-color: #fff; color: #5c1527;
+}
+
+/* Celulares (Cambia a 1 columna) */
+@media (max-width: 768px) {
+    .grid-form { grid-template-columns: 1fr; }
+    .panel-publicacion { padding: 20px; }
+}
+
+.toast {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(1);
+    z-index: 9999;
+    background: rgba(18, 36, 51, 0.97);
+    border: 1px solid #c89b42;
+    color: #fff;
+    padding: 18px 30px;
+    border-radius: 14px;
+    font-size: 1rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.5), 0 0 0 9999px rgba(0,0,0,0.35);
+    animation: toastEntrar 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    max-width: 90vw;
+}
+
+.toast-icono {
+    background: #51cf66;
+    color: #fff;
+    border-radius: 50%;
+    width: 26px;
+    height: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    flex-shrink: 0;
+}
+
+.toast-cerrar {
+    background: transparent;
+    border: none;
+    color: #aaa;
+    font-size: 1rem;
+    cursor: pointer;
+    margin-left: 10px;
+    padding: 0;
+    line-height: 1;
+    transition: color 0.2s;
+}
+.toast-cerrar:hover { color: #fff; }
+
+.toast-salir {
+    animation: toastSalir 0.35s ease forwards;
+}
+
+@keyframes toastEntrar {
+    from { opacity: 0; transform: translate(-50%, -50%) scale(0.85); }
+    to   { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+
+@keyframes toastSalir {
+    from { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+    to   { opacity: 0; transform: translate(-50%, -50%) scale(0.85); }
+}

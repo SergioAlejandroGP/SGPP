@@ -1,0 +1,278 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background-image: url('../assets/fondo.jpeg'); 
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-size: cover;
+    background-attachment: fixed;
+    color: #fff;
+    min-height: 100vh;
+}
+
+/* ========================================= */
+/* NAVBAR                                    */
+/* ========================================= */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 5%; 
+    background-color: rgba(18, 36, 51, 0.85);   
+    backdrop-filter: blur(15px);
+    border-bottom: 2px solid rgba(200, 155, 66, 0.4);
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+}
+
+.nav-izquierda h2 {
+    font-family: 'Cabin Sketch', sans-serif;
+    color: #c89b42;
+    font-size: 1.8rem;
+    letter-spacing: 2px;
+}
+
+.nav-derecha {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.saludo {
+    color: #ccc;
+    font-size: 1rem;
+}
+
+.saludo b {
+    color: #fff;
+}
+
+.btn-salir {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background-color: transparent;
+    color: #ff6b6b; /* Rojo suave para salir */
+    border: 1px solid #ff6b6b;
+    padding: 8px 15px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-salir:hover {
+    background-color: #ff6b6b;
+    color: #fff;
+}
+
+/* ========================================= */
+/* CONTENIDO DEL DASHBOARD                   */
+/* ========================================= */
+main {
+    padding: 120px 5% 50px;
+}
+
+.encabezado-dashboard {
+    text-align: center;
+    margin-bottom: 50px;
+     background-color: rgba(18, 36, 51, 0.85);   
+    display: inline-block;
+    padding: 20px 40px;
+    border-radius: 20px;
+    backdrop-filter: blur(5px);
+    border: 1px solid rgba(200, 155, 66, 0.2);
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.encabezado-dashboard h1 {
+    font-size: 2.5rem;
+    color: #ffffff;
+}
+
+.encabezado-dashboard p {
+    color: #cccccc;
+}
+
+/* ========================================= */
+/* TARJETAS INTERACTIVAS                     */
+/* ========================================= */
+.grid-dashboard {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.tarjeta-herramienta {
+    background-color: rgba(18, 36, 51, 0.85);   
+    border: 2px solid rgba(200, 155, 66, 0.4);
+    backdrop-filter: blur(15px);
+    border-radius: 20px;
+    padding: 40px 20px;
+    text-align: center;
+    text-decoration: none; /* Quitamos el subrayado del enlace */
+    color: #fff;
+    transition: all 0.4s ease;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Tarjeta principal (Publicar Oferta) más llamativa */
+.tarjeta-herramienta.destacado {
+    border-color: #c89b42;
+     background-color: rgba(18, 36, 51, 0.85);   
+}
+
+.tarjeta-herramienta:hover {
+    transform: translateY(-10px);
+    border-color: #000000;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+    background: rgba(0, 0, 0, 0.564); /* Se ilumina en dorado */
+}
+
+.icono-caja {
+    font-size: 4rem;
+    color: #c89b42;
+    margin-bottom: 20px;
+    transition: all 0.3s ease;
+}
+
+.tarjeta-herramienta:hover .icono-caja {
+    transform: scale(1.1);
+}
+
+.tarjeta-herramienta h3 {
+    font-size: 1.3rem;
+    margin-bottom: 10px;
+    color: #fff;
+}
+
+.tarjeta-herramienta p {
+    font-size: 0.9rem;
+    color: #ccc;
+    line-height: 1.5;
+}
+
+/* El circulito que dice cuántas ofertas o solicitudes hay */
+.indicador {
+    position: absolute;
+    top: -15px;
+    right: -15px;
+    background-color: #c89b42;
+    color: #3b0d18;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: 800;
+    font-size: 1.2rem;
+    border: 3px solid #1f050c; /* Borde del color de fondo para que resalte */
+}
+
+/* Alerta roja para cuando haya solicitudes nuevas */
+.alerta-roja {
+    position: absolute;
+    top: 15px;
+    left: 20px;
+    width: 15px;
+    height: 15px;
+    background-color: #ff6b6b;
+    border-radius: 50%;
+    animation: palpitar 2s infinite;
+}
+
+@keyframes palpitar {
+    0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(255, 107, 107, 0.7); }
+    70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(255, 107, 107, 0); }
+    100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(255, 107, 107, 0); }
+}
+
+/* ========================================= */
+/* RESPONSIVIDAD (MÓVILES)                   */
+/* ========================================= */
+@media (max-width: 768px) {
+    .nav-derecha .saludo { display: none; /* Ocultamos el saludo en celular para ahorrar espacio */ }
+    
+    .encabezado-dashboard {
+        width: 95%;
+        padding: 15px 20px;
+    }
+    
+    .encabezado-dashboard h1 { font-size: 1.8rem; }
+}
+
+.toast {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(1);
+    z-index: 9999;
+    background: rgba(18, 36, 51, 0.97);
+    border: 1px solid #c89b42;
+    color: #fff;
+    padding: 18px 30px;
+    border-radius: 14px;
+    font-size: 1rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.5), 0 0 0 9999px rgba(0,0,0,0.35);
+    animation: toastEntrar 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    max-width: 90vw;
+}
+
+.toast-icono {
+    background: #51cf66;
+    color: #fff;
+    border-radius: 50%;
+    width: 26px;
+    height: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    flex-shrink: 0;
+}
+
+.toast-cerrar {
+    background: transparent;
+    border: none;
+    color: #aaa;
+    font-size: 1rem;
+    cursor: pointer;
+    margin-left: 10px;
+    padding: 0;
+    line-height: 1;
+    transition: color 0.2s;
+}
+.toast-cerrar:hover { color: #fff; }
+
+.toast-salir {
+    animation: toastSalir 0.35s ease forwards;
+}
+
+@keyframes toastEntrar {
+    from { opacity: 0; transform: translate(-50%, -50%) scale(0.85); }
+    to   { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+
+@keyframes toastSalir {
+    from { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+    to   { opacity: 0; transform: translate(-50%, -50%) scale(0.85); }
+}

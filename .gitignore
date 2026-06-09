@@ -1,0 +1,14 @@
+
+
+# Dependencias de Composer
+/vendor/
+
+# Variables de entorno (¡NUNCA SUBIR ESTO!)
+.env
+
+# Archivos subidos por los usuarios (Fotos, actas, CVs, cartas)
+/assets/uploads/
+
+# Archivos del sistema operativo
+.DS_Store
+Thumbs.db

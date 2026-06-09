@@ -86,7 +86,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $params[] = $ruta_cv_bd;
     }
 
-    .
+    
     $nueva_password = $_POST['nueva_password'] ?? '';
     if (!empty($nueva_password)) {
         if (strlen($nueva_password) < 8) {
